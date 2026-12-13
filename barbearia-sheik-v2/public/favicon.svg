@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5e2ae"/>
+      <stop offset="50%" style="stop-color:#e2bd68"/>
+      <stop offset="100%" style="stop-color:#a38542"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="#1e1a14" stroke="url(#gold)" stroke-width="2"/>
+  
+  <!-- Sheik silhouette / scissors -->
+  <g transform="translate(50, 50)" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Scissors blades -->
+    <path d="M-15 -5 L-5 5 M5 -5 L15 5" stroke-width="2.5"/>
+    <path d="M-15 5 L-5 -5 M5 5 L15 -5" stroke-width="2.5"/>
+    
+    <!-- Scissors handles -->
+    <circle cx="-15" cy="-5" r="6" fill="url(#gold)"/>
+    <circle cx="15" cy="-5" r="6" fill="url(#gold)"/>
+    
+    <!-- Pivot -->
+    <circle cx="0" cy="0" r="2" fill="url(#gold)"/>
+  </g>
+  
+  <!-- Crown accent -->
+  <g transform="translate(50, 15)" fill="url(#gold)">
+    <path d="M0 -8 L-6 2 L-2 2 L-4 8 L0 4 L4 8 L2 2 L6 2 Z"/>
+  </g>
+</svg>

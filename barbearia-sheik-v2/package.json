@@ -1,0 +1,22 @@
+{
+  "name": "barbearia-sheik-v2",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext ts,tsx",
+    "format": "prettier --write src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "firebase": "^13.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "typescript": "~5.4.0",
+    "vite": "^5.2.0"
+  }
+}

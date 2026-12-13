@@ -1,0 +1,141 @@
+/** Design tokens - CSS Custom Properties */
+
+:root {
+  /* Color Scheme */
+  color-scheme: dark;
+  
+  /* Core Colors */
+  --color-bg: #1e1a14;
+  --color-bg-elevated: #252019;
+  --color-panel: #302a20;
+  --color-panel-hover: #382f23;
+  --color-ink: #fbf5e6;
+  --color-muted: #cbbfa6;
+  --color-muted-light: #e2d8c2;
+  
+  /* Gold/Accent Colors */
+  --color-gold: #e2bd68;
+  --color-gold-light: #f5e2ae;
+  --color-gold-dim: #a38542;
+  --color-gold-alpha: rgba(230, 192, 104, 0.32);
+  --color-gold-alpha-weak: rgba(230, 192, 104, 0.1);
+  --color-gold-alpha-strong: rgba(230, 192, 104, 0.55);
+  
+  /* Semantic Colors */
+  --color-success: #9ed6a8;
+  --color-success-dim: #3f6b47;
+  --color-danger: #e28b7a;
+  --color-danger-dim: #8d4a3e;
+  --color-warning: #f5e2ae;
+  --color-info: #e2bd68;
+  
+  /* Typography */
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  
+  /* Font Sizes (fluid) */
+  --text-xs: clamp(0.62rem, 0.6rem + 0.1vw, 0.68rem);
+  --text-sm: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --text-base: clamp(0.88rem, 0.85rem + 0.15vw, 0.95rem);
+  --text-lg: clamp(1rem, 0.95rem + 0.25vw, 1.1rem);
+  --text-xl: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-3xl: clamp(2rem, 1.6rem + 2vw, 3rem);
+  --text-4xl: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --text-5xl: clamp(3rem, 2.5rem + 3vw, 5rem);
+  
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.6);
+  --shadow-gold: 0 0 0 1px var(--color-gold);
+  --shadow-gold-glow: 0 0 24px rgba(230, 192, 104, 0.3);
+  
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms ease;
+  
+  /* Z-Index */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 300;
+  --z-modal: 310;
+  --z-toast: 400;
+  --z-tooltip: 500;
+  
+  /* Layout */
+  --max-width: 1180px;
+  --max-width-narrow: 680px;
+  --header-height: 78px;
+  --header-height-mobile: 68px;
+  
+  /* Pattern */
+  --pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23e2bd68' stroke-opacity='.11' stroke-width='1'%3E%3Crect x='19' y='19' width='38' height='38'/%3E%3Crect x='19' y='19' width='38' height='38' transform='rotate(45 38 38)'/%3E%3Ccircle cx='38' cy='38' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0.01ms;
+    --transition-base: 0.01ms;
+    --transition-slow: 0.01ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-gold);
+  color: #15120c;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dim);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
