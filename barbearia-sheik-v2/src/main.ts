@@ -4,6 +4,18 @@ import './styles/base.css';
 import { HomePage } from './pages/HomePage';
 import { BookingPage } from './pages/BookingPage';
 import { AdminPage } from './pages/AdminPage';
+import { CancelPage } from './pages/CancelPage';
+
+// GitHub Pages SPA redirect handling
+// 404.html redirects to `/?/<original-path>` - we need to restore the path
+(function restoreGitHubPagesPath() {
+  const repoName = 'barbeariadosheik';
+  const search = window.location.search;
+  if (search.startsWith('?/')) {
+    const restoredPath = '/' + repoName + '/' + search.slice(2);
+    window.history.replaceState(null, '', restoredPath);
+  }
+})();
 
 // Determine which page to load based on the current path
 const path = window.location.pathname;
@@ -18,6 +30,9 @@ async function bootstrap() {
   try {
     if (path.endsWith('agendamento.html') || path.endsWith('/agendamento')) {
       const page = new BookingPage();
+      page.mount(app);
+    } else if (path.endsWith('cancelar.html') || path.endsWith('/cancelar')) {
+      const page = new CancelPage();
       page.mount(app);
     } else if (path.endsWith('admin/') || path.endsWith('admin/index.html')) {
       const page = new AdminPage();

@@ -1,8 +1,12 @@
 import { defineConfig } from 'vite';
 
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+const repoName = 'barbeariadosheik';
+
 export default defineConfig({
   root: '.',
   publicDir: 'public',
+  base: isGitHubPages ? `/${repoName}/` : '/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

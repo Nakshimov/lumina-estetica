@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecionando...</title>
+  <script>
+    // GitHub Pages SPA redirect - copies the path to the root index.html
+    var pathSegments = window.location.pathname.split('/');
+    // Remove empty first segment and the repo name
+    var repoName = 'barbeariadosheik';
+    var idx = pathSegments.indexOf(repoName);
+    var path = idx >= 0 ? pathSegments.slice(idx + 1).join('/') : pathSegments.slice(1).join('/');
+    var query = window.location.search;
+    var hash = window.location.hash;
+    // Redirect to index.html with the path preserved
+    window.location.replace('/' + repoName + '/?/' + path + query + hash);
+  </script>
+</head>
+<body>
+  <p>Redirecionando para a aplicação...</p>
+</body>
+</html>
